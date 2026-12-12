@@ -29,6 +29,7 @@ jobs:
         run: |
           cd openwrt
           printf 'CONFIG_USB_EHCI_HCD=y\nCONFIG_USB_EHCI_HCD_PLATFORM=y\nCONFIG_USB_OHCI_HCD=y\nCONFIG_USB_OHCI_HCD_PLATFORM=y\nCONFIG_USB_MUSB_HDRC=y\nCONFIG_USB_MUSB_SUNXI=y\nCONFIG_PHY_SUN4I_USB=y\nCONFIG_USB_NET_CDCETHER=y\nCONFIG_USB_NET_CDC_NCM=y\nCONFIG_USB_NET_CDC_MBIM=y\nCONFIG_USB_NET_RNDIS_HOST=y\nCONFIG_USB_NET_QMI_WWAN=y\nCONFIG_USB_SERIAL=y\nCONFIG_USB_SERIAL_OPTION=y\nCONFIG_USB_STORAGE=y\nCONFIG_TUN=y\nCONFIG_WIREGUARD=y\nCONFIG_PPP=y\nCONFIG_PPPOE=y\n' >> target/linux/sunxi/config-5.15
+CONFIG_USB_SERIAL_CONSOLE=n
       - name: Image config
         run: |
           cd openwrt
@@ -75,7 +76,7 @@ jobs:
           CONFIG_PACKAGE_ca-bundle=y
           CONFIG_PACKAGE_htop=y
           CFG
-          make defconfig
+          make olddefconfig
       - name: Build
         run: cd openwrt && make -j$(nproc) V=s 2>&1 | tail -300
       - uses: actions/upload-artifact@v4
