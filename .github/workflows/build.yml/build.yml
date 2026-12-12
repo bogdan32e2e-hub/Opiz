@@ -1,5 +1,5 @@
 name: Build OpenWrt 23.05 (Orange Pi Zero, USB+RU+AWG)
-on: [workflow_dispatch]
+on: push
 jobs:
   build:
     runs-on: ubuntu-22.04
