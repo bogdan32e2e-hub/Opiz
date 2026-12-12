@@ -25,11 +25,6 @@ jobs:
           mkdir -p $(dirname $D)
           curl -fsSL https://raw.githubusercontent.com/torvalds/linux/v5.15/arch/arm/boot/dts/sun8i-h2-plus-orangepi-zero.dts -o $D
           printf '\n&ehci0 { status = "okay"; };\n&ehci1 { status = "okay"; };\n&ehci2 { status = "okay"; };\n&ehci3 { status = "okay"; };\n&ohci0 { status = "okay"; };\n&ohci1 { status = "okay"; };\n&ohci2 { status = "okay"; };\n&ohci3 { status = "okay"; };\n&usb_otg { dr_mode = "host"; status = "okay"; };\n&usbphy { status = "okay"; };\n' >> $D
-      - name: Kernel config
-        run: |
-          cd openwrt
-          printf 'CONFIG_USB_EHCI_HCD=y\nCONFIG_USB_EHCI_HCD_PLATFORM=y\nCONFIG_USB_OHCI_HCD=y\nCONFIG_USB_OHCI_HCD_PLATFORM=y\nCONFIG_USB_MUSB_HDRC=y\nCONFIG_USB_MUSB_SUNXI=y\nCONFIG_PHY_SUN4I_USB=y\nCONFIG_USB_NET_CDCETHER=y\nCONFIG_USB_NET_CDC_NCM=y\nCONFIG_USB_NET_CDC_MBIM=y\nCONFIG_USB_NET_RNDIS_HOST=y\nCONFIG_USB_NET_QMI_WWAN=y\nCONFIG_USB_SERIAL=y\nCONFIG_USB_SERIAL_OPTION=y\nCONFIG_USB_STORAGE=y\nCONFIG_TUN=y\nCONFIG_WIREGUARD=y\nCONFIG_PPP=y\nCONFIG_PPPOE=y\n' >> target/linux/sunxi/config-5.15
-CONFIG_USB_SERIAL_CONSOLE=n
       - name: Image config
         run: |
           cd openwrt
@@ -62,11 +57,6 @@ CONFIG_USB_SERIAL_CONSOLE=n
           CONFIG_PACKAGE_kmod-usb-net-qmi-wwan=y
           CONFIG_PACKAGE_kmod-usb-net-huawei-cdc-ncm=y
           CONFIG_PACKAGE_kmod-usb-net-sr9700=y
-          CONFIG_PACKAGE_kmod-usb-serial-option=y
-          CONFIG_PACKAGE_kmod-usb-serial-qualcomm=y
-          CONFIG_PACKAGE_kmod-usb-serial-sierrawireless=y
-          CONFIG_PACKAGE_usb-modeswitch=y
-          CONFIG_PACKAGE_modemmanager=y
           CONFIG_PACKAGE_kmod-usb-storage=y
           CONFIG_PACKAGE_block-mount=y
           CONFIG_PACKAGE_usbutils=y
@@ -78,8 +68,9 @@ CONFIG_USB_SERIAL_CONSOLE=n
           CFG
           make olddefconfig
       - name: Build
-        run: cd openwrt && make -j$(nproc) V=s 2>&1 | tail -300
+        run: cd openwrt && make -j$(nproc) V=s
       - uses: actions/upload-artifact@v4
         with:
           name: openwrt-opiz-23.05-full
           path: openwrt/bin/targets/sunxi/cortexa7/*
+          if-no-files-found: error
