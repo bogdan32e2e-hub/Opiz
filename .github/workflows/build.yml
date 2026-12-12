@@ -21,9 +21,9 @@ jobs:
       - name: Patch DTS
         run: |
           cd openwrt
-          D=target/linux/sunxi/files-5.15/arch/arm/boot/dts/sun8i-h3-orangepi-zero.dts
+          D=target/linux/sunxi/files-5.15/arch/arm/boot/dts/sun8i-h2-plus-orangepi-zero.dts
           mkdir -p $(dirname $D)
-          curl -fsSL https://raw.githubusercontent.com/torvalds/linux/v5.15/arch/arm/boot/dts/sun8i-h3-orangepi-zero.dts -o $D
+          curl -fsSL https://raw.githubusercontent.com/torvalds/linux/v5.15/arch/arm/boot/dts/sun8i-h2-plus-orangepi-zero.dts -o $D
           printf '\n&ehci0 { status = "okay"; };\n&ehci1 { status = "okay"; };\n&ehci2 { status = "okay"; };\n&ehci3 { status = "okay"; };\n&ohci0 { status = "okay"; };\n&ohci1 { status = "okay"; };\n&ohci2 { status = "okay"; };\n&ohci3 { status = "okay"; };\n&usb_otg { dr_mode = "host"; status = "okay"; };\n&usbphy { status = "okay"; };\n' >> $D
       - name: Kernel config
         run: |
